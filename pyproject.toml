@@ -1,0 +1,28 @@
+[project]
+name = "medadapt"
+version = "0.1.0"
+description = "Adapting small language models (LoRA/QLoRA) for evidence-grounded biomedical question answering on PubMedQA. Research prototype, not a clinical tool."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch",
+  "transformers",
+  "datasets",
+  "peft",
+  "accelerate",
+  "scikit-learn",
+  "pyyaml",
+  "pytest",
+]
+
+[project.optional-dependencies]
+# Installed only in the GPU (Kaggle/Colab) environment: bitsandbytes needs CUDA.
+gpu = ["trl", "bitsandbytes"]
+tracking = ["wandb"]
+serve = ["fastapi", "pydantic", "uvicorn"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

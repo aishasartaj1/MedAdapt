@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+# Secrets
+.env
+*.key
+kaggle.json
+# Large / local artifacts
+artifacts/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.gguf
+# Raw dataset copies
+data/raw/
+# OS / editor
+.DS_Store
